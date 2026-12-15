@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+Icon\r
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.build/
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# Packaging output
+*.dmg
+*.pkg
+*.zip
+
+# Editors
+.vscode/
+.idea/
+*.swp
