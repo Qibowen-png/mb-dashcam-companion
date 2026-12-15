@@ -17,42 +17,36 @@
 </p>
 
 > **Independent, unofficial project.** Dashcam Viewer is not affiliated with,
-> endorsed by or authorised by Mercedes-Benz. It was built for recordings exported
-> from a Mercedes-Benz factory dash cam and has only been verified against that
-> device; other brands and models have not been tested. Details in
-> [Scope](#scope-what-is-and-is-not-covered) and [Disclaimer](#disclaimer).
+> endorsed by or authorised by Mercedes-Benz. It has only been tested with
+> recordings exported from a Mercedes-Benz factory dash cam; other brands and models
+> have not been verified. See [Scope](#scope-what-is-and-is-not-covered) and
+> [Disclaimer](#disclaimer).
 
 ---
 
-## Why this exists
+## Project origin
 
-**The device.** My car came with a **Mercedes-Benz factory dash cam**. It has no
-screen of its own. It cannot export clips over Wi-Fi. The companion app it shipped
-with did not give me what I needed either. What it does produce is a file on a memory
-card: a single MP4 carrying **two video tracks** — front camera on track 0, rear
-camera on track 1.
+This project exists because of one concrete problem with one concrete device.
 
-**The dead end.** Copy that file to a Mac and open it in an ordinary player, and you
-get the front camera only. QuickTime, IINA and VLC all show track 0; the rear camera
-is either ignored or hidden behind a track menu that most people never find. Players
-bundled with other dash cams made the same assumption. I then tried to get the
-manufacturer's own desktop viewer — at the time it could not be downloaded from the
-official site. So the footage was sitting on my disk, complete, and there was no
-working way to watch the rear camera, let alone watch both cameras at once.
-
-**What I did.** I wrote the viewer I needed, for macOS. The project was built with
-**AI assistance**: several rounds of requirement discussion, code revisions, bug
-fixing, and repeated hands-on testing against my own recordings. Each fix came out of
-something that actually failed on real footage — playback that stuttered, a rear track
-that refused to switch, a save-frame button that produced nothing, a video with no
-sound. That iteration is what turned a throwaway script into the application in this
-repository.
-
-**Why it is public.** Initially this existed only to solve my own problem. It seemed
-likely that other Mercedes-Benz owners had hit exactly the same wall: recording
-exported, rear camera unreadable, official software out of reach. Rather than leave
-the fix on my own disk, the project is published here under the MIT license so anyone
-in that situation can use it — and so people who know more than I do can improve it.
+1. **The device.** The dash cam fitted to my car is a **Mercedes-Benz factory unit**.
+   It has no screen of its own, it does not support exporting video over Wi-Fi, and
+   the companion app it shipped with did not do what I needed.
+2. **The files.** Recordings are exported to a computer as a single MP4 that carries
+   **two video tracks**: the front camera on track 0, the rear camera on track 1.
+3. **The dead end.** Opened in an ordinary player — QuickTime, IINA, VLC — the clip
+   shows the front camera only. Players bundled with other dash cams behave the same
+   way. The rear camera is either ignored outright or buried in a track menu that most
+   people never find, and no player would show both cameras at the same moment.
+4. **The missing tool.** I went looking for the manufacturer's own desktop viewer for
+   macOS, but at the time it could not be downloaded from the official website.
+5. **The decision.** The footage was sitting on my disk, complete, and there was no
+   working way to watch it. So I decided to build the viewer myself, for macOS.
+6. **The build.** Dashcam Viewer was developed with **AI assistance**, over many
+   rounds of requirement discussion, development, code adjustment and hands-on testing
+   against my own recordings.
+7. **The release.** It began as a fix for my own problem. Once it worked, I published
+   it under the MIT license in the hope that other owners with the same need can use
+   it, and that people who know more than I do can improve it.
 
 ---
 
@@ -62,7 +56,7 @@ in that situation can use it — and so people who know more than I do can impro
 |---|---|
 | **Affiliation** | Independent. No cooperation, authorisation, sponsorship or affiliation with Mercedes-Benz or its affiliates. |
 | **Developed and tested with** | Recordings exported from a Mercedes-Benz factory dash cam — one MP4, front on track 0, rear on track 1. |
-| **Not verified** | Other brands, other dash-cam models, other recording layouts. Compatibility is not claimed for them. |
+| **Not verified** | Other brands, other dash-cam models and other recording layouts. Compatibility with them has not been verified and is not claimed. |
 | **Separate-file layouts** | Cameras that write `_F` / `_R`, `Front` / `Rear` or `1` / `2` as two files: the dual view will show the same picture twice. Known limitation, not a supported feature. |
 | **Mercedes-Benz material** | None. No manufacturer software, firmware, logo or asset is included in or derived from this repository. |
 
@@ -126,18 +120,25 @@ before opening an issue.
 
 1. Download `DashcamViewer-x.y.dmg` from [Releases](https://github.com/Qibowen-png/mb-dashcam-companion/releases).
 2. Double-click the DMG to mount it.
-3. Double-click **Install.command** — it copies the app into **Applications**,
-   clears the quarantine flag and launches it. (Or drag the app there yourself.)
+3. Double-click **Install.command** in the window. It copies `Dashcam Viewer.app`
+   into `/Applications` (replacing an older copy if one is there), clears the
+   quarantine flag with `xattr -cr`, and opens the app.
+4. Eject the disk image yourself when the app has opened — the installer does not
+   eject it.
 
-The first launch builds a small private runtime with PySide6 in
-`~/Library/Application Support/Dashcam Viewer`. It needs internet once and takes
-a minute or two; later launches start instantly.
+Doing it by hand works too: drag `Dashcam Viewer.app` into `/Applications`, then
+right-click the app → **Open** → **Open** on first launch, or run
+`xattr -cr "/Applications/Dashcam Viewer.app"`.
 
-> The app is not signed with a paid Apple Developer certificate, so Gatekeeper
-> blocks the very first open. `Install.command` clears that flag for you; if you
-> install by hand, right-click the app → **Open** → **Open**, or run
-> `xattr -cr "/Applications/Dashcam Viewer.app"`.
-> See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md#if-macos-says-the-app-is-damaged).
+**First launch.** The app builds a private Python environment with PySide6 in
+`~/Library/Application Support/Dashcam Viewer`. This needs internet once and takes
+one to two minutes; later launches start instantly. Progress is logged to
+`launcher.log` in that folder.
+
+> The app is not signed with a paid Apple Developer certificate, so Gatekeeper blocks
+> the very first open. `Install.command` clears that flag for you. If macOS reports the
+> app as damaged, see
+> [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md#if-macos-says-the-app-is-damaged).
 
 ### Option 2 — Run from source
 
@@ -219,10 +220,11 @@ dashcam-viewer/
 The first version of this tool was written for one reason: to watch my own
 recordings. It was never meant to be published.
 
-Once it worked, it seemed likely that other Mercedes-Benz owners had run into the
-same wall. Publishing the code costs nothing and might save someone else the
-detour, so the project is public under the MIT license — free to use, free to fork,
-no registration and no telemetry.
+Once it worked, it seemed likely that other Mercedes-Benz owners had run into the same
+wall — footage exported, rear camera unreadable, official software out of reach.
+Rather than leave the fix on my own disk, the project is published here under the MIT
+license, so anyone with the same need can use it free of charge, with no registration
+and no telemetry.
 
 It is a small codebase and it improves through use. Bug reports, questions and pull
 requests are welcome, especially from people whose recordings behave differently
