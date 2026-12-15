@@ -30,7 +30,7 @@ macOS 上的行车记录仪录像查看工具。**一个文件里含前后两路
 
 ### 方式一：DMG（推荐）
 
-1. 到 [Releases](https://github.com/REPLACE_OWNER/REPLACE_REPO/releases) 下载 `DashcamViewer-x.y.dmg`
+1. 到 [Releases](https://github.com/Qibowen-png/mb-dashcam-companion/releases) 下载 `DashcamViewer-x.y.dmg`
 2. 打开 DMG，把 **Dashcam Viewer** 拖进「应用程序」
 3. **首次启动**：右键点图标 → 打开 → 再点「打开」（未做苹果公证，需手动放行一次）
 
@@ -43,8 +43,8 @@ xattr -dr com.apple.quarantine "/Applications/Dashcam Viewer.app"
 ### 方式二：源码运行
 
 ```bash
-git clone https://github.com/REPLACE_OWNER/REPLACE_REPO.git
-cd REPLACE_REPO
+git clone https://github.com/Qibowen-png/mb-dashcam-companion.git
+cd mb-dashcam-companion
 python3 -m venv .venv
 source .venv/bin/activate
 pip install "PySide6>=6.5"

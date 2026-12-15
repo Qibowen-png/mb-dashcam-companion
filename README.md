@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/REPLACE_OWNER/REPLACE_REPO/releases/latest"><img src="https://img.shields.io/github/v/release/REPLACE_OWNER/REPLACE_REPO?style=flat-square" alt="Release"></a>
+  <a href="https://github.com/Qibowen-png/mb-dashcam-companion/releases/latest"><img src="https://img.shields.io/github/v/release/Qibowen-png/mb-dashcam-companion?style=flat-square" alt="Release"></a>
   <img src="https://img.shields.io/badge/macOS-11.0%2B-black?style=flat-square" alt="macOS 11+">
   <img src="https://img.shields.io/badge/Python-3.10%2B-blue?style=flat-square" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License">
@@ -60,7 +60,7 @@ It is a native macOS window built with Qt (PySide6), not a web page in a wrapper
 
 ### Option 1 — DMG (recommended)
 
-1. Download `DashcamViewer-x.y.dmg` from [Releases](https://github.com/REPLACE_OWNER/REPLACE_REPO/releases).
+1. Download `DashcamViewer-x.y.dmg` from [Releases](https://github.com/Qibowen-png/mb-dashcam-companion/releases).
 2. Open the DMG and drag **Dashcam Viewer** into **Applications**.
 3. First launch only: right-click the app → **Open** → **Open**.
 
@@ -71,8 +71,8 @@ It is a native macOS window built with Qt (PySide6), not a web page in a wrapper
 ### Option 2 — Run from source
 
 ```bash
-git clone https://github.com/REPLACE_OWNER/REPLACE_REPO.git
-cd REPLACE_REPO
+git clone https://github.com/Qibowen-png/mb-dashcam-companion.git
+cd mb-dashcam-companion
 python3 -m venv .venv
 source .venv/bin/activate
 pip install "PySide6>=6.5"

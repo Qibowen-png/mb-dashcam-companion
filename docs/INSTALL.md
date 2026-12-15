@@ -35,8 +35,8 @@ xattr -dr com.apple.quarantine "/Applications/Dashcam Viewer.app"
 ## Install from source
 
 ```bash
-git clone https://github.com/REPLACE_OWNER/REPLACE_REPO.git
-cd REPLACE_REPO
+git clone https://github.com/Qibowen-png/mb-dashcam-companion.git
+cd mb-dashcam-companion
 
 python3 -m venv .venv
 source .venv/bin/activate
