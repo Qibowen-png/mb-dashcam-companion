@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="assets/icon-1024.png" width="140" alt="Dashcam Viewer icon">
+  <img src="assets/banner.png" alt="Dashcam Viewer" width="100%">
 </p>
 
 <h1 align="center">Dashcam Viewer</h1>
 
 <p align="center">
-  A macOS viewer for dual-channel dash-cam recordings.<br>
-  Front / rear track switching, synchronized dual view, frame export, hardware decoding.
+  <b>A Better Way to View Your Dashcam Footage.</b><br>
+  A macOS viewer for dual-channel dash-cam recordings — the front and rear cameras in one file.
 </p>
 
 <p align="center">
@@ -19,8 +19,8 @@
 > **Independent, unofficial project.** Dashcam Viewer is not affiliated with,
 > endorsed by or authorised by Mercedes-Benz. It has only been tested with
 > recordings exported from a Mercedes-Benz factory dash cam; other brands and models
-> have not been verified. See [Scope](#scope-what-is-and-is-not-covered) and
-> [Disclaimer](#disclaimer).
+> have not been verified. See [Requirements and compatibility](#requirements-and-compatibility)
+> and [Disclaimer](#disclaimer).
 
 ---
 
@@ -29,39 +29,30 @@
 This project exists because of one concrete problem with one concrete device.
 
 1. **The device.** The dash cam fitted to my car is a **Mercedes-Benz factory unit**.
-   It has no screen of its own, it does not support exporting video over Wi-Fi, and
-   the companion app it shipped with did not do what I needed.
-2. **The files.** Recordings are exported to a computer as a single MP4 that carries
-   **two video tracks**: the front camera on track 0, the rear camera on track 1.
-3. **The dead end.** Opened in an ordinary player — QuickTime, IINA, VLC — the clip
-   shows the front camera only. Players bundled with other dash cams behave the same
-   way. The rear camera is either ignored outright or buried in a track menu that most
+   It has a screen of its own and it ships with a separate camera module. What this
+   particular unit does *not* have is wireless transfer: there is no Bluetooth and no
+   Wi-Fi export, so recordings have to be taken off the device and opened on a computer.
+2. **The files.** Once exported, a clip is a single MP4 carrying **two video tracks** —
+   the front camera on track 0, the rear camera on track 1.
+3. **The dead end.** Opened in an ordinary player — QuickTime, IINA, VLC — the file
+   shows the front camera only. Viewers bundled with other dash cams behaved the same
+   way. The rear camera was either ignored outright or buried in a track menu that most
    people never find, and no player would show both cameras at the same moment.
-4. **The missing tool.** I went looking for the manufacturer's own desktop viewer for
-   macOS, but at the time it could not be downloaded from the official website.
-5. **The decision.** The footage was sitting on my disk, complete, and there was no
-   working way to watch it. So I decided to build the viewer myself, for macOS.
-6. **The build.** Dashcam Viewer was developed with **AI assistance**, over many
-   rounds of requirement discussion, development, code adjustment and hands-on testing
-   against my own recordings.
-7. **The release.** It began as a fix for my own problem. Once it worked, I published
-   it under the MIT license in the hope that other owners with the same need can use
-   it, and that people who know more than I do can improve it.
+4. **The missing tool.** I went looking for the official Mercedes-Benz desktop viewer
+   that was published for these cameras, but at the time no working download could be
+   obtained, and the material that was available did not solve watching the front and
+   rear footage on a computer.
+5. **The decision.** The footage was sitting on my disk, complete, and there was no tool
+   that would show it properly. So I decided to write one myself, for macOS.
+6. **The build.** Dashcam Viewer was developed with **AI assistance**, over many rounds
+   of requirement discussion, code development, adjustment and hands-on testing against
+   my own recordings.
+7. **The release.** It began as a fix for my own problem. Once it worked, I published it
+   under the MIT license in the hope that other owners with the same need can use it, and
+   that people who know more than I do can improve it.
 
----
-
-## Scope: what is and is not covered
-
-| | |
-|---|---|
-| **Affiliation** | Independent. No cooperation, authorisation, sponsorship or affiliation with Mercedes-Benz or its affiliates. |
-| **Developed and tested with** | Recordings exported from a Mercedes-Benz factory dash cam — one MP4, front on track 0, rear on track 1. |
-| **Not verified** | Other brands, other dash-cam models and other recording layouts. Compatibility with them has not been verified and is not claimed. |
-| **Separate-file layouts** | Cameras that write `_F` / `_R`, `Front` / `Rear` or `1` / `2` as two files: the dual view will show the same picture twice. Known limitation, not a supported feature. |
-| **Mercedes-Benz material** | None. No manufacturer software, firmware, logo or asset is included in or derived from this repository. |
-
-The Mercedes-Benz name appears here only to describe the background of the project
-and the situation it was built for. See [Disclaimer](#disclaimer).
+The device in question is the one below. Dash cams differ between models and model
+years, so nothing here should be read as a statement about every Mercedes-Benz dash cam.
 
 ---
 
@@ -82,35 +73,56 @@ and the situation it was built for. See [Disclaimer](#disclaimer).
 | | |
 |---|---|
 | **Recursive folder scan** | Point it at a card dump; every video below that folder is listed. |
-| **Single view** | Watch one file with `Front` / `Rear` toggle for the two camera tracks. |
+| **Single view** | Watch one file with a joined `Front` / `Rear` control for the two camera tracks. |
 | **Front + Rear view** | Two viewports, front track left and rear track right, playing in lockstep. |
-| **Frame export** | Save the current frame as PNG at full resolution. |
+| **Frame export** | Save the current frame as a PNG at the video's full resolution. |
 | **Precise seeking** | Draggable timeline with time readout; scrubbing stays smooth. |
 | **Volume control** | Per-viewport volume and mute. The rear viewport is muted by default so the two audio streams do not echo. |
+| **Hardware decoding** | `QVideoWidget` playback through AVFoundation — no OpenCV or NumPy in the dependency chain. |
 | **Bilingual UI** | English and Simplified Chinese, chosen automatically from the system language. |
 | **Keyboard & menu** | `⌘O` to open a folder, `⌘Q` to quit, standard About panel. |
 
+---
+
+## Screenshots
+
 <p align="center">
-  <img src="assets/icon-1024.png" width="96" alt="App icon">
+  <img src="assets/dashcam-hardware.jpg" alt="Mercedes-Benz factory dash cam: display unit and separate camera module" width="720">
 </p>
+
+<p align="center">
+  <sub>The hardware this project was built for: display unit (right) and separate camera module (left).</sub>
+</p>
+
+**Application screenshots are not included yet.** This repository does not contain a
+captured window of the app, and mock-ups are not published here — anything shown in this
+README should be something that actually ran. If you use Dashcam Viewer, a screenshot of
+your own window is a welcome pull request.
 
 ---
 
-## Compatibility
+## Requirements and compatibility
 
-**Formats:** `.mp4` `.mov` `.m4v` `.avi` `.mkv` `.ts` `.m2ts` `.3gp`
-**Codecs:** whatever the system's AVFoundation stack can decode — H.264 and HEVC
-playback is hardware-accelerated.
+| | |
+|---|---|
+| **OS** | macOS 11 (Big Sur) or newer |
+| **Runtime (source install)** | Python 3.10+ and `PySide6>=6.5` |
+| **Formats** | `.mp4` `.mov` `.m4v` `.avi` `.mkv` `.ts` `.m2ts` `.3gp` |
+| **Codecs** | Whatever the system's AVFoundation stack decodes — H.264 and HEVC playback is hardware-accelerated |
+| **Developed and tested with** | Recordings exported from a Mercedes-Benz factory dash cam — one MP4, front on track 0, rear on track 1 |
+| **Not verified** | Other brands, other dash-cam models and other recording layouts. Compatibility with them has not been verified and is not claimed |
+| **Separate-file layouts** | Cameras that write `_F` / `_R`, `Front` / `Rear` or `1` / `2` as two files: the dual view will show the same picture twice. Known limitation, not a supported feature |
+| **Mercedes-Benz material** | None. No manufacturer software, firmware, logo or asset is included in or derived from this repository |
 
 **Front / rear switching works when the two cameras live in one file as two video
-tracks.** That is the common layout for dual-channel dash cams, but not universal —
-some units write two separate files instead. Details and workarounds:
+tracks.** That is the common layout for dual-channel dash cams, but not universal — some
+units write two separate files instead. Details and workarounds:
 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
-The only device this project has been verified against is the Mercedes-Benz factory
-dash cam described above. Everything else is unverified: reports are welcome, claims
-are not made. `docs/COMPATIBILITY.md` shows how to inspect a clip with `ffprobe`
-before opening an issue.
+The only device this project has been verified against is the Mercedes-Benz factory dash
+cam described above. Everything else is unverified: reports are welcome, claims are not
+made. `docs/COMPATIBILITY.md` shows how to inspect a clip with `ffprobe` before opening an
+issue.
 
 ---
 
@@ -169,15 +181,40 @@ Full walkthrough: [docs/USAGE.md](docs/USAGE.md).
 
 ---
 
-## Building
+## Download
 
-```bash
-./packaging/build_app.sh     # -> dist/Dashcam Viewer.app
-./packaging/make_dmg.sh 4.0  # -> dist/DashcamViewer-4.0.dmg
-```
+| | |
+|---|---|
+| **Latest release** | <https://github.com/Qibowen-png/mb-dashcam-companion/releases/latest> |
+| **`DashcamViewer-4.0.dmg`** | Installer disk image — drag-free install via `Install.command` |
+| **`DashcamViewer-4.0-app.zip`** | The bare `.app` bundle, if you prefer to place it yourself |
+| **Source** | `git clone`, or the automatically generated source archives on the release page |
 
-CI builds both on tag pushes and on manual runs, and attaches the DMG to tagged
-releases (`.github/workflows/build-macos.yml`). See [docs/BUILDING.md](docs/BUILDING.md).
+Downloads are hosted on GitHub Releases only. There is no account, no telemetry and no
+bundled installer beyond the DMG.
+
+---
+
+## Contributing
+
+The first version of this tool was written for one reason: to watch my own recordings. It
+was never meant to be published. Once it worked, it seemed likely that other owners had
+run into the same wall, so the project is public under the MIT license — free to use, free
+to fork, no registration and no telemetry.
+
+It is a small codebase and it improves through use. Bug reports, questions and pull
+requests are welcome, especially from people whose recordings behave differently from
+mine:
+
+- recordings from other dash-cam brands or models,
+- devices that split front and rear into two separate files,
+- unusual codecs, frame rates or timestamp layouts,
+- packaging and UI fixes on macOS versions I have not run,
+- a real screenshot of the app on your machine.
+
+Opening an issue with the output of `ffprobe` on a sample clip is the fastest way to make
+a compatibility problem solvable. Code changes should keep the single-file structure of
+`src/dashcam_viewer.py` and avoid new heavyweight dependencies.
 
 ---
 
@@ -196,6 +233,18 @@ releases (`.github/workflows/build-macos.yml`). See [docs/BUILDING.md](docs/BUIL
 
 ---
 
+## Building
+
+```bash
+./packaging/build_app.sh     # -> dist/Dashcam Viewer.app
+./packaging/make_dmg.sh 4.0  # -> dist/DashcamViewer-4.0.dmg
+```
+
+CI builds both on tag pushes and on manual runs, and attaches the DMG to tagged
+releases (`.github/workflows/build-macos.yml`). See [docs/BUILDING.md](docs/BUILDING.md).
+
+---
+
 ## Project layout
 
 ```
@@ -209,34 +258,9 @@ dashcam-viewer/
 │   ├── mkdmg.py                # UDIF packaging without a Mac
 │   └── make_icns.py            # regenerate the .icns from a PNG
 ├── docs/                       # documentation
-├── assets/                     # icon sources
+├── assets/                     # banner, icon and hardware photo
 └── .github/workflows/          # CI: build app + DMG, attach to releases
 ```
-
----
-
-## Open source
-
-The first version of this tool was written for one reason: to watch my own
-recordings. It was never meant to be published.
-
-Once it worked, it seemed likely that other Mercedes-Benz owners had run into the same
-wall — footage exported, rear camera unreadable, official software out of reach.
-Rather than leave the fix on my own disk, the project is published here under the MIT
-license, so anyone with the same need can use it free of charge, with no registration
-and no telemetry.
-
-It is a small codebase and it improves through use. Bug reports, questions and pull
-requests are welcome, especially from people whose recordings behave differently
-from mine:
-
-- recordings from other dash-cam brands or models,
-- devices that split front and rear into two separate files,
-- unusual codecs, frame rates or timestamp layouts,
-- packaging and UI fixes on macOS versions I have not run.
-
-Opening an issue with the output of `ffprobe` on a sample clip is the fastest way to
-make a compatibility problem solvable.
 
 ---
 
@@ -250,7 +274,14 @@ dealers or suppliers.
 The Mercedes-Benz name is used only to describe the background of the project and
 the situation it was built for. No Mercedes-Benz software, firmware, logo, asset or
 confidential material is included in, derived from, or redistributed by this
-repository. Product names and trademarks belong to their respective owners.
+repository. The hardware photo in `assets/` shows a device owned by the author and is
+used only to illustrate that background. Product names and trademarks belong to their
+respective owners.
+
+This project has been developed and tested mainly against video exported from a
+Mercedes-Benz factory dash cam. Other brands, other models and other recording layouts
+have not been fully verified, and nothing in this repository should be read as a claim
+that they are supported.
 
 The software is provided "as is", without warranty of any kind, under the terms of
 the MIT license below. You are responsible for how you use it and for any recording
