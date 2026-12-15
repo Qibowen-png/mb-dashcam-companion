@@ -1,10 +1,11 @@
 name: Build macOS app and DMG
 
+# GitHub-hosted macOS runners are not available to every account; when they are
+# not, jobs sit in the queue forever. Run this manually (Actions -> Run workflow)
+# or on a tag once macOS minutes are enabled for the account.
 on:
   push:
-    branches: [main]
     tags: ["v*"]
-  pull_request:
   workflow_dispatch:
 
 permissions:

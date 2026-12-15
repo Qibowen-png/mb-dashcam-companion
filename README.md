@@ -61,12 +61,19 @@ It is a native macOS window built with Qt (PySide6), not a web page in a wrapper
 ### Option 1 — DMG (recommended)
 
 1. Download `DashcamViewer-x.y.dmg` from [Releases](https://github.com/Qibowen-png/mb-dashcam-companion/releases).
-2. Open the DMG and drag **Dashcam Viewer** into **Applications**.
-3. First launch only: right-click the app → **Open** → **Open**.
+2. Double-click the DMG to mount it.
+3. Double-click **Install.command** — it copies the app into **Applications**,
+   clears the quarantine flag and launches it. (Or drag the app there yourself.)
+
+The first launch builds a small private runtime with PySide6 in
+`~/Library/Application Support/Dashcam Viewer`. It needs internet once and takes
+a minute or two; later launches start instantly.
 
 > The app is not signed with a paid Apple Developer certificate, so Gatekeeper
-> asks for confirmation once. See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md#if-macos-says-the-app-is-damaged)
-> if you see a "damaged" message.
+> blocks the very first open. `Install.command` clears that flag for you; if you
+> install by hand, right-click the app → **Open** → **Open**, or run
+> `xattr -cr "/Applications/Dashcam Viewer.app"`.
+> See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md#if-macos-says-the-app-is-damaged).
 
 ### Option 2 — Run from source
 

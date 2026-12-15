@@ -6,31 +6,46 @@
 |---|---|
 | OS | macOS 11 (Big Sur) or newer |
 | Arch | Apple silicon or Intel |
-| Disk | ~150 MB for the app |
-| Python | 3.10+ — only for the source route |
+| Disk | ~40 MB for the DMG, ~200 MB after the first launch |
+| Python | 3.10+ — bundled runtime route needs `python3` once; source route needs it always |
 
 ## Install from the DMG
 
+The image contains three items:
+
+| Item | Purpose |
+|---|---|
+| `Dashcam Viewer.app` | The application |
+| `Install.command` | Copies the app to **Applications**, clears the quarantine flag, launches it |
+| `Read Me First.txt` | The same instructions in plain text |
+
 1. Download `DashcamViewer-<version>.dmg` from the Releases page.
-2. Double-click it. A volume named **Dashcam Viewer <version>** mounts.
-3. Drag **Dashcam Viewer** onto the **Applications** shortcut in the window.
-4. Eject the volume (⏏ in the sidebar, or right-click → Eject).
-5. Open **Applications** and launch **Dashcam Viewer**.
+2. Double-click it. A volume named **Dashcam Viewer** mounts.
+3. Double-click **Install.command**.
+4. Eject the volume when it finishes.
+
+Prefer the manual route? Drag `Dashcam Viewer.app` into `/Applications` yourself
+and read the next section.
 
 ### First launch
 
-The app is ad-hoc signed but not notarized by Apple, so the first launch needs one
-manual confirmation:
+Two one-time things happen:
 
-- **Right-click** (or Control-click) the app icon → **Open** → **Open** in the dialog.
+1. **Gatekeeper.** The build is not notarized by Apple, so macOS blocks the first
+   open. `Install.command` already runs `xattr -cr` for you. If you installed by
+   hand, right-click (Control-click) the app → **Open** → **Open**, or run:
 
-After that macOS remembers the decision and a normal double-click works forever.
+   ```bash
+   xattr -cr "/Applications/Dashcam Viewer.app"
+   ```
 
-If you would rather clear the quarantine flag from the terminal:
+2. **Runtime.** The app builds a private Python environment with PySide6 in
+   `~/Library/Application Support/Dashcam Viewer`. This needs internet once and
+   takes one to two minutes; a notification shows while it runs. Every later
+   launch is instant. The log lives in the same folder as `launcher.log`.
 
-```bash
-xattr -dr com.apple.quarantine "/Applications/Dashcam Viewer.app"
-```
+If `python3` is missing, macOS offers to install the Command Line Tools; the app
+shows a dialog telling you to run `xcode-select --install`.
 
 ## Install from source
 

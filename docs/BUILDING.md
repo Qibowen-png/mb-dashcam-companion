@@ -53,8 +53,31 @@ Output: `dist/DashcamViewer-4.0.dmg`.
 
 A DMG is what macOS users expect: it mounts like a disk, shows the drag target, and
 does not leave a stray folder behind. More practically, a hand-rolled FAT image made
-on a non-Apple machine is *not* mountable — macOS only accepts the UDIF container
-that `hdiutil` writes. Always generate the image on macOS or in macOS CI.
+on a non-Apple machine is *not* mountable — macOS only accepts the UDIF container.
+The normal route is `hdiutil` on macOS; the fallback below builds the same container
+by hand.
+
+### Building the DMG without a Mac
+
+`packaging/mkdmg.py` writes a valid read-only UDIF image on any Linux box, given an
+HFS+ volume that is already populated:
+
+```bash
+# 1. an HFS+ volume, formatted and populated (hfsprogs + libdmg-hfsplus)
+dd if=/dev/zero of=volume.hfs bs=1M count=32
+newfs_hfs -v "Dashcam Viewer" volume.hfs
+hfsplus volume.hfs addall /path/to/staged/payload /
+hfsplus volume.hfs chmod 755 "/Dashcam Viewer.app/Contents/MacOS/DashcamViewer"
+
+# 2. wrap it in UDIF
+python3 packaging/mkdmg.py volume.hfs DashcamViewer-4.0.dmg
+```
+
+The script builds the protective MBR and GPT with one `Apple_HFS` partition, writes
+the `blkx` resource-fork table (raw, uncompressed chunks) and closes the file with
+the 512-byte `koly` trailer, including the data-fork and master CRC-32 checksums.
+The result is a `UDRO` image: it mounts on macOS, but it is not compressed and not
+signed, so prefer `make_dmg.sh` whenever a Mac is available.
 
 ## Regenerate the icon
 
@@ -75,10 +98,15 @@ Only rebuild the icon when the artwork changes; the generated `.icns` is committ
 
 ## Continuous integration
 
-`.github/workflows/build-macos.yml` runs on `macos-14`:
+`.github/workflows/build-macos.yml` runs on `macos-13` / `macos-latest`:
 
-- every push and pull request: build the app and the DMG, upload as a workflow artifact
+- tag push (`v*`) or manual dispatch: build the app and the DMG, upload as a
+  workflow artifact
 - tag push (`v*`): additionally attach the DMG to a GitHub Release
+
+GitHub only provisions hosted macOS runners for accounts that are eligible for
+macOS minutes. If a run stays queued, the account is not eligible — build with
+`make_dmg.sh` on a real Mac, or use the Linux fallback above.
 
 Cutting a release:
 
